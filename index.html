@@ -334,6 +334,98 @@
 
   .card--link:hover .card-arrow { gap: 10px; }
 
+  /* ═══════════ FORM CARD (WIDE) ═══════════ */
+  .card--form {
+    grid-column: 1 / -1;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+    border: 1px dashed rgba(196,164,90,0.35);
+  }
+
+  .card--form:hover {
+    border-style: solid;
+    border-color: var(--gold);
+    background: var(--white);
+  }
+
+  .card--form .card-pad {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .form-icon-wrap {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .form-icon-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    opacity: 0.25;
+    animation: formRingSpin 12s linear infinite;
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+  }
+
+  @keyframes formRingSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .form-icon-svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.35s ease;
+  }
+
+  .card--form:hover .form-icon-svg { transform: rotate(-8deg) scale(1.1); }
+
+  .form-content { flex: 1; }
+
+  .form-btn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--gold);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    border-radius: 4px;
+    border: 1px solid var(--gold);
+    transition: all 0.35s ease;
+  }
+
+  .form-btn svg { width: 14px; height: 14px; transition: transform 0.3s ease; }
+  .card--form:hover .form-btn svg { transform: translateX(3px); }
+
+  .card--form:hover .form-btn {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
   /* ═══════════ TRAINING CARD (WIDE) ═══════════ */
   .card--training {
     grid-column: 1 / -1;
@@ -622,6 +714,25 @@
       <h3 class="card-title">Remanejamento de Aulas</h3>
       <p class="card-desc">Solicite remanejamento conforme as regras de funcionamento do curso.</p>
       <span class="card-arrow">Acessar &rarr;</span>
+    </div>
+  </a>
+
+  <!-- INTERESTS FORM (WIDE) -->
+  <a href="https://forms.office.com/r/SfVaqefC18" target="_blank" rel="noopener" class="card card--form">
+    <div class="card-pad">
+      <div class="form-icon-wrap">
+        <div class="form-icon-ring"></div>
+        <svg class="form-icon-svg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <div class="form-content">
+        <p class="card-overline">Personalize seu Curso</p>
+        <h3 class="card-title">Conte-nos seus interesses</h3>
+        <p class="card-desc">Preencha o formulário com os assuntos e temas que mais interessam a você. Suas aulas serão desenvolvidas e personalizadas a partir dessas informações.</p>
+      </div>
+      <span class="form-btn">
+        Preencher
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </span>
     </div>
   </a>
 
