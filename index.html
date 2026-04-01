@@ -120,6 +120,37 @@
 
   .header-greeting strong { color: rgba(255,255,255,0.7); font-weight: 500; }
 
+  .header-right {
+    text-align: right;
+    opacity: 0;
+    animation: fadeIn 0.6s ease-out 0.3s forwards;
+  }
+
+  .header-clock {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin-top: 4px;
+  }
+
+  .header-clock .clock-seconds {
+    font-size: 0.55em;
+    color: var(--gold);
+    vertical-align: super;
+    margin-left: 2px;
+    font-weight: 400;
+  }
+
+  .header-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+  }
+
   .header-gold-line {
     position: absolute;
     bottom: 0;
@@ -615,6 +646,8 @@
       align-items: flex-start;
     }
 
+    .header-right { text-align: left; }
+
     .card--checkin .card-pad {
       flex-direction: column;
       align-items: flex-start;
@@ -642,7 +675,11 @@
       <p class="brand-label">Instituto MD Talk</p>
       <h1 class="brand-title">Sua Central de <em>Medical English</em></h1>
     </div>
-    <p class="header-greeting" id="greeting"></p>
+    <div class="header-right" id="headerRight">
+      <p class="header-greeting" id="greeting"></p>
+      <p class="header-clock" id="clock"></p>
+      <p class="header-date" id="dateDisplay"></p>
+    </div>
   </div>
   <div class="header-gold-line"></div>
 </header>
@@ -800,11 +837,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ── Dynamic greeting ──
   const greetEl = document.getElementById('greeting');
-  const hour = new Date().getHours();
-  let greet = 'Boa noite';
-  if (hour >= 5 && hour < 12) greet = 'Bom dia';
-  else if (hour >= 12 && hour < 18) greet = 'Boa tarde';
-  greetEl.innerHTML = `<strong>${greet}!</strong> Acesse seus recursos abaixo.`;
+  const clockEl = document.getElementById('clock');
+  const dateEl = document.getElementById('dateDisplay');
+
+  const weekdays = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
+  const months = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+  function pad(n) { return n < 10 ? '0' + n : n; }
+
+  function updateClock() {
+    const now = new Date();
+    const h = now.getHours();
+    const m = pad(now.getMinutes());
+    const s = pad(now.getSeconds());
+
+    let greet = 'Boa noite';
+    if (h >= 5 && h < 12) greet = 'Bom dia';
+    else if (h >= 12 && h < 18) greet = 'Boa tarde';
+
+    greetEl.innerHTML = `<strong>${greet}!</strong> Acesse seus recursos abaixo.`;
+    clockEl.innerHTML = `${pad(h)}:${m}<span class="clock-seconds">${s}</span>`;
+    dateEl.textContent = `${weekdays[now.getDay()]}, ${now.getDate()} de ${months[now.getMonth()]} de ${now.getFullYear()}`;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
 
   // ── Staggered card reveal ──
   const cards = document.querySelectorAll('.card, .contact-strip');
